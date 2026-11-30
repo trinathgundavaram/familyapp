@@ -2,7 +2,7 @@
 var LEARN_TPL={ai:/*LEARNAI*/,k8s:/*LEARNK8S*/};
 var LSTAT=[['todo','Not started'],['doing','In progress'],['blocked','Blocked'],['done','Done']];
 var LSTAT_IC={todo:'⬜',doing:'🔄',blocked:'⛔',done:'✅'};
-function lTracks(){return col('learn').items.filter(function(x){return x.kind==='track'&&LEARN_TPL[x.tpl]})}
+function lTracks(){return col('learn').items.filter(function(x){return x.kind==='track'&&LEARN_TPL[x.tpl]}).map(function(x){return Object.assign({},x,{name:LEARN_TPL[x.tpl].name})})} // show the roadmap's current name
 function lTpl(t){return LEARN_TPL[t.tpl]}
 function lDay(t,n){return col('learn').get('d_'+t.id+'_'+n)||{}}
 function lWeek(t,n){return col('learn').get('w_'+t.id+'_'+n)||{}}
@@ -134,7 +134,7 @@ function pageLearn(el,param){
     return wrap;
   }
   function upd(){
-    if(!preview)t=col('learn').get(param);
+    if(!preview){t=col('learn').get(param);if(t&&LEARN_TPL[t.tpl])t=Object.assign({},t,{name:LEARN_TPL[t.tpl].name})}
     if(!t||!LEARN_TPL[t.tpl]){head.replaceChildren(emptyState('🤷','This track was not found.'));kp.replaceChildren();bar.replaceChildren();body.replaceChildren();seg.hidden=true;return}
     var tp=lTpl(t),s=lStats(t),edit=lCanEdit(t),cs=lCourseStats(t),cdone=cs.filter(function(x){return x.state==='done'}).length;
     if(t.preview){
