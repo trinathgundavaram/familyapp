@@ -12,7 +12,8 @@ function lStats(t){
   var tp=lTpl(t),N=tp.days.length,done=0,hours=0;
   tp.days.forEach(function(d){var x=lDay(t,d[0]);if(x.status==='done')done++;hours+=Number(x.hours)||0});
   var planned=Math.max(0,Math.min(N,diffDays(today(),t.start)+1));
-  return {N:N,done:done,hours:r1(hours),planned:planned,diff:done-planned,pct:Math.round(done/N*100)};
+  var due=Math.max(0,Math.min(N,diffDays(today(),t.start))); // today's lesson is not late yet
+  return {N:N,done:done,hours:r1(hours),planned:planned,diff:done<due?done-due:Math.max(0,done-planned),pct:Math.round(done/N*100)};
 }
 function lCourseOf(t,id){return lTpl(t).courses.filter(function(c){return c.id===id})[0]||{name:id,platform:''}}
 function lCourseStats(t){
