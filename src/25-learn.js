@@ -1,5 +1,5 @@
 /* ================= LEARNING: course roadmaps with progress tracking ================= */
-var LEARN_TPL={ai:/*LEARNAI*/,k8s:/*LEARNK8S*/};
+var LEARN_TPL={ai:/*LEARNAI*/,ai6:/*LEARNAI6*/,k8s:/*LEARNK8S*/};
 var LSTAT=[['todo','Not started'],['doing','In progress'],['blocked','Blocked'],['done','Done']];
 var LSTAT_IC={todo:'⬜',doing:'🔄',blocked:'⛔',done:'✅'};
 function lTracks(){return col('learn').items.filter(function(x){return x.kind==='track'&&LEARN_TPL[x.tpl]}).map(function(x){return Object.assign({},x,{name:LEARN_TPL[x.tpl].name})})} // show the roadmap's current name
